@@ -23,9 +23,8 @@ jobs:
       - name: Step 3 - Ensure Production Cluster Health
         run: |
           cd /home/dev-tech/actions-runner/_work/n8n/n8n
-          # Ensures pgvector, redis, caddy, and workers are aligned and running
           make prod-deploy
-      #
+
       # - name: Step 4 - Hot-Reload Workflows Into Database
       #   run: |
       #     cd /home/dev-tech/actions-runner/_work/n8n/n8n
