@@ -128,7 +128,6 @@ services:
 
   n8n-worker:
     image: docker.n8n.io/n8nio/n8n:latest
-    container_name: n8n_worker_prod
     restart: unless-stopped
     command: worker
     environment:
