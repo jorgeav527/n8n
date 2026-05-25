@@ -27,7 +27,7 @@ services:
     logging:
       driver: "json-file"
       options:
-        max-size: "50m" # Bigger because less frequent
+        max-size: "50m"
         max-file: "2"
 
   redis:
@@ -67,8 +67,8 @@ services:
       # Core
       - N8N_HOST=${N8N_HOST}
       - N8N_PORT=5678
-      - N8N_PROTOCOL=https
-      - NODE_ENV=production
+      - N8N_PROTOCOL=${N8N_PROTOCOL}
+      - NODE_ENV=${NODE_ENV}
       - GENERIC_TIMEZONE=${TIMEZONE}
       - TZ=${TIMEZONE}
 
@@ -85,7 +85,6 @@ services:
       - QUEUE_BULL_REDIS_HOST=redis
       - QUEUE_BULL_REDIS_PORT=6379
       - QUEUE_BULL_REDIS_DB=0
-      - QUEUE_BULL_REDIS_PASSWORD=${REDIS_PASSWORD:-}
 
       # Disable runners when using queue mode
       - N8N_RUNNERS_ENABLED=false
@@ -99,11 +98,12 @@ services:
       - EXECUTIONS_DATA_MAX_AGE=720
       - EXECUTIONS_DATA_PRUNE_MAX_COUNT=50000
 
-      # Webhook
-      - WEBHOOK_URL=https://${N8N_HOST}
+      # UI and Webhook
+      - WEBHOOK_URL=https://${WEBHOOK_URL}
+      - N8N_EDITOR_BASE_URL=https://${N8N_HOST}
 
       # Logging
-      - N8N_LOG_LEVEL=info
+      - N8N_LOG_LEVEL=${LOG_LEVEL}
 
     volumes:
       - n8n_data:/home/node/.n8n
@@ -133,7 +133,7 @@ services:
     command: worker
     environment:
       # Core
-      - NODE_ENV=production
+      - NODE_ENV=${NODE_ENV}
       - GENERIC_TIMEZONE=${TIMEZONE}
       - TZ=${TIMEZONE}
 
@@ -150,16 +150,16 @@ services:
       - QUEUE_BULL_REDIS_HOST=redis
       - QUEUE_BULL_REDIS_PORT=6379
       - QUEUE_BULL_REDIS_DB=0
-      - QUEUE_BULL_REDIS_PASSWORD=${REDIS_PASSWORD:-}
 
       # Security
       - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
 
       # Logging
-      - N8N_LOG_LEVEL=info
+      - N8N_LOG_LEVEL=${LOG_LEVEL}
 
     volumes:
       - n8n_worker_data:/home/node/.n8n
+      - ./local-files:/files
     depends_on:
       postgres:
         condition: service_healthy
@@ -172,7 +172,7 @@ services:
         limits:
           memory: 1G
           cpus: "1"
-      replicas: 2 # Scale workers as needed
+      replicas: 2
     logging:
       driver: "json-file"
       options:

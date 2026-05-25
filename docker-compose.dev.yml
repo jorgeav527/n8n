@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: pgvector/pgvector:pg16  # instead of postgres:16-alpine
+    image: pgvector/pgvector:pg16 # instead of postgres:16-alpine
     container_name: n8n_postgres
     restart: unless-stopped
     environment:
@@ -14,7 +14,11 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-n8n_user} -d ${DB_NAME:-n8n_db}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-n8n_user} -d ${DB_NAME:-n8n_db}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,13 +32,15 @@ services:
     ports:
       - "127.0.0.1:5678:5678"
     environment:
-      # Basic Configuration
+      # Core
       - N8N_HOST=${N8N_HOST:-localhost}
       - N8N_PORT=5678
       - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
       - NODE_ENV=${NODE_ENV:-development}
       - GENERIC_TIMEZONE=${TIMEZONE:-UTC}
       - TZ=${TIMEZONE:-UTC}
+
+      # Database
       - DB_TYPE=postgresdb
       - DB_POSTGRESDB_DATABASE=${DB_NAME:-n8n_db}
       - DB_POSTGRESDB_HOST=postgres
@@ -42,18 +48,24 @@ services:
       - DB_POSTGRESDB_USER=${DB_USER:-n8n_user}
       - DB_POSTGRESDB_PASSWORD=${DB_PASSWORD:-n8n_password_change_me}
       - DB_POSTGRESDB_SCHEMA=public
-      # Security (CRITICAL)
+
+      # Enable runners
+      - N8N_RUNNERS_ENABLED=true
+
+      # Security
       - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-dev_encryption_key_change_me_32_chars}
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
-      # Features
-      - N8N_RUNNERS_ENABLED=true
+
+      # Execution
       - EXECUTIONS_DATA_PRUNE=true
       - EXECUTIONS_DATA_MAX_AGE=168
       - EXECUTIONS_DATA_PRUNE_MAX_COUNT=10000
+
       # Webhook URL (overridden in production)
       - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678}
+
       # Logging
-      - N8N_LOG_LEVEL=${LOG_LEVEL:-info}
+      - N8N_LOG_LEVEL=${LOG_LEVEL:-debug}
 
     volumes:
       - n8n_data:/home/node/.n8n

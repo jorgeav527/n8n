@@ -24,3 +24,9 @@ vendor/pkg/
 pyenv
 Vagrantfile
 .env
+.env.prod
+.env.dev
+.env.*
+*.env
+!.env.prod.sample
+!.env.dev.sample
