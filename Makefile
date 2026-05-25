@@ -2,6 +2,7 @@
 DEV_CONTAINER=n8n_app
 PROD_CONTAINER=n8n_app_prod
 WORKFLOW_DIR=./local-files/workflows
+PROD_ENV_PATH=/home/dev-tech/n8n-production-secrets/.env
 
 .PHONY: dev-up dev-down dev-export prod-deploy prod-import help
 
@@ -31,7 +32,7 @@ dev-export:
 ## [PROD]
 prod-deploy:
 	@echo "🏗️  Inspecting infrastructure layer state..."
-	@docker compose -f docker-compose.prod.yml up -d
+	@docker compose -f docker-compose.prod.yml --env-file $(PROD_ENV_PATH) up -d
 
 ## [PROD]
 prod-import: prod-deploy
