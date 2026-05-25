@@ -107,7 +107,7 @@ services:
 
     volumes:
       - n8n_data:/home/node/.n8n
-      - ./files:/files
+      - ./local-files:/files
     depends_on:
       postgres:
         condition: service_healthy

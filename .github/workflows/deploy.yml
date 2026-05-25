@@ -1,0 +1,33 @@
+name: Continuous Delivery - n8n Production Sync
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Sync Blueprints to Live Container
+    runs-on: n8n-prod
+
+    steps:
+      - name: Step 1 - Check out source repository
+        uses: actions/checkout@v4
+
+      - name: Step 2 - Pull changes into runner directory
+        run: |
+          echo "Syncing repository files..."
+          cd /home/dev-tech/actions-runner/_work/n8n/n8n
+          git pull origin main
+
+      - name: Step 3 - Ensure Production Cluster Health
+        run: |
+          cd /home/dev-tech/actions-runner/_work/n8n/n8n
+          # Ensures pgvector, redis, caddy, and workers are aligned and running
+          make prod-deploy
+
+      - name: Step 4 - Hot-Reload Workflows Into Database
+        run: |
+          cd /home/dev-tech/actions-runner/_work/n8n/n8n
+          # Reads directly out of the newly pulled ./local-files/workflows directory
+          make prod-import
