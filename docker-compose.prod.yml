@@ -141,6 +141,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      redis-ai:
+        condition: service_started
     networks:
       - n8n_network
     deploy:
@@ -192,6 +194,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      redis-ai:
+        condition: service_started
     networks:
       - n8n_network
     deploy:
