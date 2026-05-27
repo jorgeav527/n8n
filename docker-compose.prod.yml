@@ -187,7 +187,7 @@ services:
       - N8N_LOG_LEVEL=${LOG_LEVEL}
 
     volumes:
-      - n8n_worker_data:/home/node/.n8n
+      - n8n_data:/home/node/.n8n:ro
       - ./local-files:/files
     depends_on:
       postgres:
@@ -236,6 +236,5 @@ volumes:
   redis_data:
   redis_ai_data:
   n8n_data:
-  n8n_worker_data:
   caddy_data:
   caddy_config:
