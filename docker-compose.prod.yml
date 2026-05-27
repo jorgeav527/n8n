@@ -187,7 +187,7 @@ services:
       - N8N_LOG_LEVEL=${LOG_LEVEL}
 
     volumes:
-      - n8n_data:/home/node/.n8n:ro
+      - n8n_data:/home/node/.n8n
       - ./local-files:/files
     depends_on:
       postgres:
