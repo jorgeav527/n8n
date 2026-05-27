@@ -1,0 +1,9 @@
+# 1. Main Dashboard User Interface Routing
+n8n.cordstart.com {
+    reverse_proxy n8n:5678
+}
+
+# 2. Dedicated Webhook Execution Routing
+webhook.cordstart.com {
+    reverse_proxy n8n:5678
+}

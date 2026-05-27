@@ -25,3 +25,9 @@ pyenv
 Vagrantfile
 .env
 AGENTS.md
+.env.prod
+.env.dev
+.env.*
+*.env
+!.env.prod.sample
+!.env.dev.sample
