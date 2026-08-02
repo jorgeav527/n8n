@@ -54,9 +54,9 @@ services:
       - N8N_AI_ASSISTANT_BASE_URL=${N8N_AI_ASSISTANT_BASE_URL:-https://ai-assistant.n8n.io}
 
       # LLM
-      - N8N_INSTANCE_AI_MODEL=${N8N_INSTANCE_AI_MODEL:-openai/deepseek-ai/deepseek-v4-pro}
-      - N8N_INSTANCE_AI_MODEL_URL=${N8N_INSTANCE_AI_MODEL_URL:-https://integrate.api.nvidia.com/v1}
-      - N8N_INSTANCE_AI_MODEL_API_KEY=${NVIDIA_API_KEY:-}
+      - N8N_INSTANCE_AI_MODEL=${N8N_INSTANCE_AI_MODEL:-}
+      - N8N_INSTANCE_AI_MODEL_URL=${N8N_INSTANCE_AI_MODEL_URL-}
+      - N8N_INSTANCE_AI_MODEL_API_KEY=${N8N_INSTANCE_AI_MODEL_API_KEY:-}
 
       # Sandbox configuration (Required for AI Assistant)
       - N8N_INSTANCE_AI_SANDBOX_ENABLED=true
