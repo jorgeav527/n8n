@@ -1,15 +1,21 @@
 # n8n Development Environment - Daily Commands
 
-## Quick Reference
+## Commands
 
 ```bash
 # First time only
 cp .env.dev.sample .env.dev
 
-# Start / stop / logs
+# Dev
 make dev-up
 make dev-down
 make dev-logs
+make dev-export
+
+# Prod (reads PROD_ENV_PATH; override if needed)
+make prod-deploy
+make prod-import
+make prod-deploy PROD_ENV_PATH=.env.prod
 ```
 
 ## Make Targets
