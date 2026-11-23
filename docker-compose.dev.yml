@@ -30,6 +30,8 @@ services:
     container_name: n8n_redis_ai
     restart: unless-stopped
     command: redis-server --requirepass ${REDIS_PASSWORD:-} --maxmemory 2gb --maxmemory-policy allkeys-lru
+    environment:
+      - REDISCLI_AUTH=${REDIS_PASSWORD:-}
     volumes:
       - redis_ai_data:/data
     ports:
@@ -90,26 +92,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    networks:
-      - n8n_network
-
-  ngrok:
-    image: ngrok/ngrok:latest
-    container_name: n8n_ngrok
-    restart: unless-stopped
-    profiles: ["dev"]
-    command:
-      - "http"
-      - "--log=stdout"
-      - "--log-level=info"
-      - "--url=${NGROK_DOMAIN}"
-      - "n8n:5678"
-    environment:
-      - NGROK_AUTHTOKEN=${NGROK_AUTH_TOKEN}
-    ports:
-      - "4040:4040"
-    depends_on:
-      - n8n
     networks:
       - n8n_network
 
